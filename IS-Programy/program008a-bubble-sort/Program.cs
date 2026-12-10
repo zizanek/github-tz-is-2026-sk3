@@ -1,4 +1,6 @@
-﻿string again = "a";
+﻿using System.Diagnostics; 
+
+string again = "a";
 Console.Clear();
 // .ToLower() převede vstup na malá písmena, takže program bude pokračovat při zadávání malého "a" tak i velkého "A"
 while(again.ToLower() == "a")
@@ -65,10 +67,71 @@ while(again.ToLower() == "a")
     }
     
     
+    // Řazení pomocí algoritmu bubble sort
 
+    // Proměnné pro analýzu algoritmu
+    long numberCompare = 0;
+    long numberChange = 0;
 
+    // Stopky
+    Stopwatch myStopwatch = new Stopwatch();
+    myStopwatch.Start();
 
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("Začátek řazení...");
+    Console.WriteLine();
+    // Vnější cyklus: určuje počet průchodů polem (pro n prvků stačí n-1 průchodů)
+    for(int i = 0; i < n - 1; i++)
+    {
+        // Vnitřní cyklus: porovnává sousední prvky a nejmenší/největší prvek probublává na konec
+        // Neprocházíme již seřazené prvky "-i"
+        for(int j = 0; j < n - 1 - i; j++)
+        {
+            numberCompare++; // Započítámě každé porovnání dvou prvků
 
+            if(myRandNumbs[j] > myRandNumbs[j+1])
+            {
+                // Prohození hodnot pomocí pomocné proměnné (tzv. trojúhelníková výměna)
+                int tmp = myRandNumbs[j+1];
+                myRandNumbs[j+1] = myRandNumbs[j];
+                myRandNumbs[j] = tmp;
+
+                numberChange++; // Započítáme provedenou výměnu
+            }
+        }
+    }  
+
+    myStopwatch.Stop();
+
+    Console.WriteLine();
+    Console.WriteLine("Konec řazení...");
+    Console.WriteLine();
+
+    // Výpíšeme seřazené pole
+    Console.WriteLine();
+    Console.WriteLine("======================");
+    Console.WriteLine("Seřazená čísla:");
+    for(int i = 0; i < myRandNumbs.Length; i++ )
+    {
+        Console.Write($"{myRandNumbs[i]}; ");
+    }
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("======================");
+    Console.WriteLine();
+
+    // Výpis výsledků analýzy algoritmu Bubble sort
+    Console.WriteLine();
+    Console.WriteLine();
+    Console.WriteLine("======================");
+    Console.WriteLine("Analýza algoritmu Bubble sort:");
+    Console.WriteLine($"Počet porovnání: {numberCompare}");
+    Console.WriteLine($"Počet výměn: {numberChange}");
+    Console.WriteLine($"Čas potřebný na seřazení: {myStopwatch.Elapsed}");
+
+    Console.WriteLine("======================");
+    Console.WriteLine();
 
     // Konec konkrétního algoritmu
     
